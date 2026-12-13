@@ -5,15 +5,37 @@ from __future__ import annotations
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
+from dataclasses import dataclass
 from typing import Any
 
 from django.db import connection
 from rest_framework import serializers
 
 from drf_field_cost.payload import apply_payload
-from drf_field_cost.queries import QueryLog, finish, push, wrapper
+from drf_field_cost.queries import FieldCost, QueryLog, finish, push, wrapper
 from drf_field_cost.report import render
 from drf_field_cost.report import to_json as dump_json
+
+
+@dataclass(frozen=True)
+class FieldStat:
+    """Public cost of one serializer field path for a single profile run."""
+
+    path: str
+    queries: int
+    payload_bytes: int
+    inclusive_ms: float
+    exclusive_ms: float
+
+
+def _field_stat(row: FieldCost) -> FieldStat:
+    return FieldStat(
+        path=row.path,
+        queries=row.queries,
+        payload_bytes=row.payload_bytes,
+        inclusive_ms=row.inclusive_seconds * 1000,
+        exclusive_ms=row.exclusive_seconds * 1000,
+    )
 
 
 class ProfileResult:
@@ -42,9 +64,9 @@ class ProfileResult:
         return self._value
 
     @property
-    def fields(self) -> dict[str, Any]:
+    def fields(self) -> dict[str, FieldStat]:
         self._execute()
-        return self._log.fields
+        return {path: _field_stat(row) for path, row in self._log.fields.items()}
 
     @property
     def unattributed_queries(self) -> int:

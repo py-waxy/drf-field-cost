@@ -270,3 +270,111 @@ Definition of done for every task: acceptance criteria below, tests that fail wi
 - [x] Floor pair tested locally
 - [x] README still installs from GitHub
 - [x] Nothing was uploaded to PyPI
+
+## Task I1: FieldStat and sealed fields
+
+**Description:** Add frozen `FieldStat` and return copies from `ProfileResult.fields`. Keep `FieldCost` private. Fix `_stack` typing.
+
+**Acceptance criteria:**
+- [x] `result.fields[path]` has no `.sql` / `.inclusive_seconds`
+- [x] Mutating a returned row cannot change a later read
+
+**Verification:**
+- [x] Tests pass: `pytest tests/test_public_surface.py tests/test_timing.py`
+
+**Dependencies:** Release-ready complete
+
+**Files likely touched:**
+- `src/drf_field_cost/profile.py`
+- `src/drf_field_cost/queries.py`
+
+**Estimated scope:** Small: 1-2 files
+
+## Task I2: Exports, py.typed, mypy CI
+
+**Description:** Export the real public types and type-check the package.
+
+**Acceptance criteria:**
+- [x] `__all__` is `FieldStat`, `ProfileResult`, `profile`
+- [x] `py.typed` is present
+- [x] CI runs `mypy src/drf_field_cost --ignore-missing-imports`
+
+**Verification:**
+- [x] `mypy src/drf_field_cost --ignore-missing-imports`
+
+**Dependencies:** Task I1
+
+**Files likely touched:**
+- `src/drf_field_cost/__init__.py`
+- `src/drf_field_cost/py.typed`
+- `pyproject.toml`
+- `.github/workflows/ci.yml`
+
+**Estimated scope:** Small: 1-2 files
+
+## Task I3: Public-interface tests
+
+**Description:** Point timing tests at milliseconds and add surface tests that stay on `profile` only.
+
+**Acceptance criteria:**
+- [x] Timing asserts use `inclusive_ms` / `exclusive_ms`
+- [x] `tests/test_public_surface.py` covers exports, frozen rows, and no `sql`
+- [x] No test imports `QueryLog`, `FieldCost`, `payload`, or `report`
+
+**Verification:**
+- [x] Tests pass: `pytest`
+
+**Dependencies:** Task I1
+
+**Files likely touched:**
+- `tests/test_timing.py`
+- `tests/test_public_surface.py`
+
+**Estimated scope:** Small: 1-2 files
+
+## Task I4: Package docs
+
+**Description:** Add CHANGELOG, CONTRIBUTING, and SECURITY. Note public types in the README.
+
+**Acceptance criteria:**
+- [x] Those three files exist
+- [x] README still installs from GitHub and names `ProfileResult` / `FieldStat`
+
+**Verification:**
+- [x] Manual check: links resolve in-repo
+
+**Dependencies:** Task I2
+
+**Files likely touched:**
+- `CHANGELOG.md`
+- `CONTRIBUTING.md`
+- `SECURITY.md`
+- `README.md`
+
+**Estimated scope:** Small: 1-2 files
+
+## Task I5: Record the interface lock
+
+**Description:** Append this phase and the deferred deepenings without changing V1 history.
+
+**Acceptance criteria:**
+- [x] `docs/plan.md` and `docs/todo.md` include the interface-lock tasks
+- [x] Deferred deepenings are listed as out of scope
+- [x] The V1 deferred-work review checkbox stays unchecked
+
+**Verification:**
+- [x] Manual check: V1 checkboxes unchanged except for the new section
+
+**Dependencies:** Tasks I1–I4
+
+**Files likely touched:**
+- `docs/plan.md`
+- `docs/todo.md`
+
+**Estimated scope:** Small: 1-2 files
+
+## Checkpoint: Interface locked
+
+- [x] `pytest`, ruff, and mypy pass
+- [x] Public interface is `profile` + `ProfileResult` + `FieldStat`
+- [x] No PyPI upload

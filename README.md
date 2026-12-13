@@ -51,6 +51,8 @@ result.assert_budget(queries=10, serialization_ms=50)
 
 `data` is the serializer output from that same call. `render()` is the text report. `to_json()` returns the same measurements as a JSON string. The budget check is for tests.
 
+The public types are `ProfileResult` and frozen `FieldStat` rows on `result.fields`. See [CHANGELOG.md](CHANGELOG.md).
+
 Pass `many=False` for one object. Pass `context` when the serializer expects it. Field paths are dotted, such as `category.name`. A list is one report for the whole run. `SerializerMethodField` is included.
 
 ## What is measured

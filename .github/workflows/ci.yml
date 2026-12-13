@@ -49,3 +49,5 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
+      - name: Mypy
+        run: mypy src/drf_field_cost --ignore-missing-imports

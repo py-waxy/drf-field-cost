@@ -5,8 +5,6 @@ from __future__ import annotations
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 
-_stack: ContextVar[tuple[str, ...]] = ContextVar("drf_field_cost_stack", default=())
-
 
 @dataclass
 class FieldCost:
@@ -27,6 +25,9 @@ class FieldCost:
 class _Frame:
     path: str
     child_elapsed: float = 0.0
+
+
+_stack: ContextVar[tuple[_Frame, ...]] = ContextVar("drf_field_cost_stack", default=())
 
 
 @dataclass

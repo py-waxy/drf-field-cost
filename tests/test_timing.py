@@ -39,6 +39,7 @@ def test_parent_exclusive_time_excludes_the_child():
 
     parent = result.fields["category"]
     child = result.fields["category.slow"]
-    assert parent.inclusive_seconds > parent.exclusive_seconds
-    assert child.inclusive_seconds > 0.04
+    assert parent.inclusive_ms > parent.exclusive_ms
+    assert child.inclusive_ms > 40
     assert not hasattr(parent, "query_seconds")
+    assert not hasattr(parent, "inclusive_seconds")

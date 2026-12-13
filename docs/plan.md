@@ -94,3 +94,34 @@ No new profiling features. Make the public repo installable: MIT license, PyPI m
 - [x] The floor Django/DRF pair was tested locally (Django 4.2.30, DRF 3.15.2, Python 3.11)
 - [x] README still installs from GitHub
 - [x] Nothing was uploaded to PyPI
+
+## Phase: Rollout interface lock
+
+Freeze the caller-facing contract the architecture review flagged. Do not collapse `QueryLog` into a single run type, do not name a SQL adapter, and do not colocate the stack with field wrapping. Do not upload to PyPI.
+
+### Decisions
+
+- Public field row is frozen `FieldStat` with milliseconds.
+- `ProfileResult.fields` returns a new dict of `FieldStat`; `FieldCost` stays private.
+- Exports are `profile`, `ProfileResult`, `FieldStat`, plus `py.typed`.
+- Package docs: CHANGELOG, CONTRIBUTING, SECURITY.
+
+### Deferred deepenings
+
+- One run type that owns store + report input
+- Named Django SQL adapter
+- Colocate stack with field wrapping
+
+### Task List
+
+- [x] Task I1: `FieldStat` and sealed `fields`
+- [x] Task I2: Exports, `py.typed`, mypy in CI
+- [x] Task I3: Public-interface tests
+- [x] Task I4: Package docs
+- [x] Task I5: Record this phase
+
+### Checkpoint: Interface locked
+
+- [x] `pytest`, ruff, and mypy on `src/drf_field_cost` pass
+- [x] Public interface is `profile` + `ProfileResult` + `FieldStat`
+- [x] No PyPI upload
