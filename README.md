@@ -41,6 +41,7 @@ with profile(ProductSerializer, products) as result:
     data = result.data
 
 print(result.render())
+result.to_json()
 result.assert_budget(queries=10, serialization_ms=50)
 ```
 
