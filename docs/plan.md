@@ -70,3 +70,27 @@ None for V1. The version floors in the spec stand. An already-constructed serial
 ## Parallelization
 
 Tasks 1 through 7 are sequential. Each one changes the same result object. Do not split them across sessions that edit `profile` at the same time.
+
+## Phase: Release-ready package
+
+No new profiling features. Make the public repo installable: MIT license, PyPI metadata, GitHub Actions across the documented Django floor and current Django, and a verified sdist/wheel. Do not upload to PyPI. The README install line stays the GitHub URL.
+
+### Decisions
+
+- License is MIT, copyright py-waxy.
+- Metadata author is `py-waxy <py.waxy@gmail.com>`.
+- CI pairs: Python 3.11 / Django 4.2 / DRF 3.15; Python 3.12 / Django 5.2 / DRF 3.16; Python 3.13 / Django 6 / DRF >= 3.17. One ruff job.
+
+### Task List
+
+- [x] Task R1: License and package metadata
+- [x] Task R2: GitHub Actions
+- [x] Task R3: Build the distributions
+- [x] Task R4: Record this phase in docs
+
+### Checkpoint: Release-ready
+
+- [x] `pytest` and ruff pass on the current local environment
+- [x] The floor Django/DRF pair was tested locally (Django 4.2.30, DRF 3.15.2, Python 3.11)
+- [x] README still installs from GitHub
+- [x] Nothing was uploaded to PyPI

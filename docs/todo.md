@@ -184,3 +184,89 @@ Definition of done for every task: acceptance criteria below, tests that fail wi
 - [x] `pytest` and `ruff check .` pass
 - [x] README `profile()`, `render()`, and budget examples match the code
 - [ ] Review with human before any deferred work (CLI, middleware, baselines)
+
+## Task R1: License and package metadata
+
+**Description:** Add an MIT license and fill package metadata so the distribution names the author, repository, and license.
+
+**Acceptance criteria:**
+- [x] `LICENSE` is the MIT text with copyright py-waxy
+- [x] `pyproject.toml` has license, authors, repository URLs, and classifiers for Python 3.11+ and Django 4.2 / 5.2 / 6
+- [x] README has a one-line License section and still installs from GitHub
+
+**Verification:**
+- [x] Manual check: metadata matches https://github.com/py-waxy/drf-field-cost
+
+**Dependencies:** V1 complete
+
+**Files likely touched:**
+- `LICENSE`
+- `pyproject.toml`
+- `README.md`
+
+**Estimated scope:** Small: 1-2 files
+
+## Task R2: GitHub Actions
+
+**Description:** Run the existing tests on three compatible Django/DRF pairs and run ruff.
+
+**Acceptance criteria:**
+- [x] `.github/workflows/ci.yml` has the three test pairs plus a ruff job
+- [x] The floor pair (Django 4.2.*, DRF 3.15.*, Python 3.11) passes `pytest` locally
+
+**Verification:**
+- [x] Tests pass: `pytest` under Django 4.2.30 and DRF 3.15.2
+- [x] Lint: `ruff check .` and `ruff format --check .`
+
+**Dependencies:** Task R1
+
+**Files likely touched:**
+- `.github/workflows/ci.yml`
+
+**Estimated scope:** Small: 1-2 files
+
+## Task R3: Build the distributions
+
+**Description:** Build an sdist and a wheel with hatchling and confirm they are clean for a later PyPI upload.
+
+**Acceptance criteria:**
+- [x] `dist/` contains one sdist and one wheel
+- [x] `twine check` passes
+- [x] The wheel contains `drf_field_cost` and does not contain `tests` or `docs`
+- [x] `dist/` stays gitignored
+
+**Verification:**
+- [x] Manual check: `python -m build` and `twine check dist/*`
+
+**Dependencies:** Task R1
+
+**Files likely touched:**
+- none permanently (artifacts in `dist/`)
+
+**Estimated scope:** Small: 1-2 files
+
+## Task R4: Record the release phase
+
+**Description:** Append the release work to the plan and todo without changing V1 history or the deferred-feature checkpoint.
+
+**Acceptance criteria:**
+- [x] `docs/plan.md` and `docs/todo.md` include the release tasks
+- [x] The V1 deferred-work review checkbox stays unchecked
+
+**Verification:**
+- [x] Manual check: V1 checkboxes unchanged except for the new release section
+
+**Dependencies:** Tasks R1–R3
+
+**Files likely touched:**
+- `docs/plan.md`
+- `docs/todo.md`
+
+**Estimated scope:** Small: 1-2 files
+
+## Checkpoint: Release-ready
+
+- [x] `pytest` and ruff pass on the current local environment
+- [x] Floor pair tested locally
+- [x] README still installs from GitHub
+- [x] Nothing was uploaded to PyPI
